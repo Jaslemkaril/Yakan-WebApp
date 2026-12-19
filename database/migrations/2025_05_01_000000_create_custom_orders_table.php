@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('custom_orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('product_id')->nullable()->constrained()->nullOnDelete();
+            $table->unsignedBigInteger('product_id')->nullable();
             
             // Core details
             $table->integer('quantity')->default(1);

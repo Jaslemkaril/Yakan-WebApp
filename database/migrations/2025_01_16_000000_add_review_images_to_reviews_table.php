@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (!Schema::hasTable('reviews')) {
+            return;
+        }
+
         Schema::table('reviews', function (Blueprint $table) {
             if (!Schema::hasColumn('reviews', 'review_images')) {
                 $table->json('review_images')->nullable()->after('comment');
@@ -23,6 +27,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (!Schema::hasTable('reviews')) {
+            return;
+        }
+
         Schema::table('reviews', function (Blueprint $table) {
             if (Schema::hasColumn('reviews', 'review_images')) {
                 $table->dropColumn('review_images');
